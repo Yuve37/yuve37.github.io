@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><title>מסע לפולין 2027</title>
 <script>
-  // Phones often capitalise the first letter (/Polin). Send any wrong address to the right page.
-  var p = location.pathname, low = p.toLowerCase();
-  if (low !== p) location.replace(low + location.search);
-  else if (low.indexOf("/polin/photos") === 0) location.replace("/polin/photos/");
+  // Fixes addresses that arrive slightly wrong: invisible direction marks copied from a message,
+  // spaces, or a capital letter added by the phone.
+  var p = location.pathname;
+  try { p = decodeURIComponent(p); } catch (e) {}
+  p = p.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff\s]/g, "").toLowerCase();
+  if (p.indexOf("/polin/photos") === 0) location.replace("/polin/photos/");
   else location.replace("/polin/");
 </script></head>
-<body><a href="/polin/">לאפליקציית הנוכחות</a></body></html>
+<body><a href="https://yuve37.github.io/polin/">לאפליקציית הנוכחות</a></body></html>
