@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>מסע לפולין 2027</title>
+<script>
+  // Phones often capitalise the first letter (/Polin). Send any wrong address to the right page.
+  var p = location.pathname, low = p.toLowerCase();
+  if (low !== p) location.replace(low + location.search);
+  else if (low.indexOf("/polin/photos") === 0) location.replace("/polin/photos/");
+  else location.replace("/polin/");
+</script></head>
+<body><a href="/polin/">לאפליקציית הנוכחות</a></body></html>
